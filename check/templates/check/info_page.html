@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% load i18n wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-InfoPage{% endblock %}
+
+{% block content %}
+	
+    <section class="page-section about-heading">
+        <div class="container"><img class="img-fluid rounded about-heading-img mb-3 mb-lg-0" src="{% static 'images/Gurot%20Mane.jpg' %}">
+            <div class="about-heading-content">
+                <div class="row">
+                    <div class="col-lg-10 col-xl-9 mx-auto">
+                        <div class="bg-faded rounded p-5">
+                            <h2 class="section-heading mb-4"><span class="section-heading-upper">{{ page.title }}</span><span class="section-heading-lower">&nbsp;{{ page.intro }}</span></h2>
+                            <p>{{ page.body|richtext }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	{% with authors=page.authors.all %}
+		{% if authors %}
+			<h3>Posted by:</h3>
+			<ul>
+				{% for author in authors %}
+					<li style="display: inline">
+					{% image author.author_image fill-40x60 style="vertical-align: middle" %}
+					{{ author.name }}
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	{% endwith %}
+	
+	{% for item in page.gallery_images.all %}
+		<div style="float: inline-start; margin: 10px">
+			{% image item.image fill-220x140 %}
+		<p>{{ item.caption }}</p>
+		</div>
+	{% endfor %}
+
+    </section><!-- Start: Articles Cards -->
+    <div class="container py-4 py-xl-5">
+        <div class="row gy-1 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-around">
+            <div class="col">
+                <div class="card"><img class="img-fluid card-img-top w-100 d-block fit-cover" style="height: 200px;" src="{% static 'images/IMG_20190617_173922.jpg' %}">
+                    <div class="card-body p-4">
+                        <p class="text-primary card-text mb-0">{% trans "APR" %}</p>
+                        <h4 class="card-title">{% trans "More Info" %}</h4>
+                        <p class="card-text">{% trans "APR is a team of developers who specialize in Web Development, SEO and Web Design operating in Mochudi with remote assisstance available." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	<p><a href="{{ page.get_parent.url }}">Return</a></p>
+
+    </div><!-- End: Articles Cards -->
+
+
+{% endblock %}

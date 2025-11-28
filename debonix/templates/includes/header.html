@@ -1,0 +1,10 @@
+{% load i18n wagtailcore_tags navigation_tags wagtailuserbar %}
+
+<header class="border-bottom lh-1 py-3">
+<nav class="navbar navbar-dark navbar-expand-lg fixed-top bg-dark" id="mainNav"><div class="container"><a class="navbar-brand" href="/" style="border-color: rgb(221,107,25);color: rgb(221,107,25);">{% trans "Debonix" %}</a><button data-bs-toggle="collapse" data-bs-target="#navbarResponsive" class="navbar-toggler navbar-toggler-right" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><i class="fa fa-bars"></i></button><div class="collapse navbar-collapse" id="navbarResponsive"><form action="{% url 'search' %}" method="get">
+			<input type="text" name="query"{% if search_query %} value="{{ search_query }}"{% endif %}>
+			<input type="submit" value="Search" class="button">
+			</form><ul class="navbar-nav ms-auto text-uppercase"><li class="nav-item"><a class="nav-link" href="/#services">{% trans "Services" %}</a></li><li class="nav-item"><a class="nav-link" href="/#portfolio">{% trans "Portfolio" %}</a></li><li class="nav-item"><a class="nav-link" href="/#about">{% trans "About" %}</a></li><li class="nav-item"><a class="nav-link" href="/#team">{% trans "Team" %}</a></li><li class="nav-item"><a class="nav-link" href="/contact-us">{% trans "Contact" %}</a></li></ul></div></div></nav>
+	<a href="#main" class="skip-link">{% trans "Skip to content" %}</a>
+	{% get_site_root as site_root %}
+</header>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% load i18n wagtailcore_tags %}
+
+{% block body_class %}template-formpage{% endblock %}
+
+{% block content %}
+    <section class="page-section cta">
+        <div class="container py-4 py-xl-5">
+            <div class="row mb-5">
+                <div class="col-md-8 col-xl-6 text-center mx-auto">
+                    <h2 style="color: rgb(255,255,255);">{{ page.title }}</h2>
+                    <p style="color: rgb(255,255,255);">{{ page.thank_you_text|richtext }}</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

@@ -1,0 +1,8 @@
+Django>=5.2.7,<5.3
+wagtail>=7.1,<7.2
+django-redis>=6.0.0
+elasticsearch>=9.0.2
+python>=3.13.2
+Redis
+
+

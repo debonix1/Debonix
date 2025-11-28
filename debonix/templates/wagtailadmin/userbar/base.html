@@ -1,0 +1,9 @@
+{# debonix/templates/wagtailadmin/userbar/base.html #}
+
+{% extends "wagtailadmin/userbar/base.html" %}
+
+{% block icons %}
+
+	{{ block.super }}
+	{% include "debonix/static/favicons/favicon.jpg" %}
+{% endblock %}

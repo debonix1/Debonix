@@ -1,0 +1,14 @@
+{% load wagtailcore_tags %}
+{% load navigation_tags %}
+{# icon name="code" classname="..." title="..." #}
+{% load static %}
+{% load wagtailimages_tags %}
+{% load i18n wagtail_cache %}
+
+<footer><div class="container"><div class="row"><div class="col-md-4"><span class="copyright">{% trans "Copyright" %} © {% now "Y" %} {% trans "Debonix, LLC" %}</span></div><div class="col-md-4">
+		{% with facebook_url=settings.base.NavigationSettings.facebook_url github_url=settings.base.NavigationSettings.github_url linkedin_url=settings.base.NavigationSettings.linkedin_url whatsapp_url=settings.base.NavigationSettings.whatsapp_url linktree_url=settings.base.NavigationSettings.linktree_url youtube_url=settings.base.NavigationSettings.youtube_url x_url=settings.base.NavigationSettings.x_url instagram_url=settings.base.NavigationSettings.instagram_url %}
+		{% if facebook_url or x_url or instagram_url or youtube_url or linktree_url or whatsapp_url or github_url or linkedin_url %}
+		<ul class="list-inline social-buttons" style="border-style: inherit;"><li class="list-inline-item">{% if x_url %}<a href="{{ x_url }}"><i class="fa fa-twitter"></i></a>{% endif %}</li><li class="list-inline-item">{% if facebook_url %}<a href="{{ facebook_url }}"><i class="fa fa-facebook"></i></a>{% endif %}</li><li class="list-inline-item"><a href="{{ linkedin_url }}"><i class="fa fa-linkedin"></i></a></li><li class="list-inline-item">{% if youtube_url %}<a href="{{ youtube_url }}"><i class="fa fa-youtube"></i></a>{% endif %}</li><li class="list-inline-item">{% if instagram_url %}<a href="{{ instagram_url }}"><i class="fa fa-instagram"></i></a>{% endif %}</li><li class="list-inline-item">{% if github_url %}<a href="{{ github_url }}"><i class="fa fa-github"></i></a>{% endif %}</li></ul></div>
+		{% endif %}
+		{% endwith %}
+		<div class="col-md-4"><ul class="list-inline quicklinks"><li class="list-inline-item"><a href="/privacy-policy" style="color: rgb(221,107,25);">Privacy Policy</a></li><li class="list-inline-item"><a href="/terms-of-use" style="color: rgb(221,107,25);">Terms of Use</a></li><li class="list-inline-item"><a href="/contact-us" style="color: rgb(221,107,25);">Contact-Us</a></li></ul><!-- Start: 1 Row 1 Column --><div class="container"><div class="row"><div class="col-md-12"><div class="container d-flex justify-content-end"><a href="#"><i class="fa fa-arrow-circle-up" id="UP" style="font-size: 61px;"></i></a></div></div></div></div><!-- End: 1 Row 1 Column --></div></div></div></footer>
